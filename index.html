@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JDBNB — Stay, Explore, Book</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">J</span><span>JDBNB</span></a>
+    <nav><a href="#stays">Explore stays</a><a href="#host">Become a host</a></nav>
+    <button class="outline" id="loginBtn">Log in</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FIND YOUR NEXT STAY</p>
+        <h1>Feel at home,<br><em>wherever you go.</em></h1>
+        <p class="muted">Discover welcoming homes, apartments and unique places to stay.</p>
+      </div>
+      <form class="search-panel" id="searchForm">
+        <label>Where<input id="location" placeholder="Try Ujjain, Goa, Jaipur…"></label>
+        <label>Check in<input id="checkin" type="date"></label>
+        <label>Check out<input id="checkout" type="date"></label>
+        <label>Guests<select id="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label>
+        <button class="primary" type="submit">Search stays</button>
+      </form>
+    </section>
+
+    <section class="section" id="stays">
+      <div class="section-heading"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Popular stays</h2></div><span id="resultCount" class="muted">3 places</span></div>
+      <div class="filters">
+        <button class="filter active" data-filter="All">All stays</button>
+        <button class="filter" data-filter="Apartment">Apartments</button>
+        <button class="filter" data-filter="Villa">Villas</button>
+        <button class="filter" data-filter="Nature">Nature stays</button>
+      </div>
+      <div class="grid" id="listingGrid"></div>
+    </section>
+
+    <section class="host-banner" id="host">
+      <div><p class="eyebrow">HOST ON JDBNB</p><h2>Your place could be<br>someone’s next favourite.</h2><p class="muted">List your space and welcome guests from everywhere.</p></div>
+      <button class="light-button" id="hostBtn">List your property</button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">J</span><span>JDBNB</span></a><span>© 2026 JDBNB · Demo booking experience</span></footer>
+
+  <dialog id="bookingDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div id="bookingContent"></div>
+  </dialog>
+  <dialog id="hostDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2>List your property</h2>
+    <p class="muted">Demo form — your listing is added only in this browser session.</p>
+    <form id="hostForm" class="host-form">
+      <label>Property name<input required id="hostName" placeholder="e.g. Sunset apartment"></label>
+      <label>City<input required id="hostCity" placeholder="e.g. Ujjain"></label>
+      <label>Nightly price (₹)<input required id="hostPrice" type="number" min="1" placeholder="2500"></label>
+      <label>Property type<select id="hostType"><option>Apartment</option><option>Villa</option><option>Nature</option></select></label>
+      <button class="primary" type="submit">Add demo listing</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
